@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biodata Destina Aulia Putri</title>
+    <style>
+        /* CSS INTERNAL */
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0f2fe 0%, #7dd3fc 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        h2 {
+            color: #0369a1;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #64748b;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 1.2rem;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            color: #334155;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background-color: #0ea5e9;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #0284c7;
+            transform: translateY(-1px);
+        }
+
+        .btn-logout {
+            background-color: #f1f5f9;
+            color: #64748b;
+            margin-top: 20px;
+        }
+
+        .btn-logout:hover {
+            background-color: #e2e8f0;
+            color: #0f172a;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .error {
+            color: #ef4444;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        /* Biodata Section */
+        .profile-icon {
+            width: 70px;
+            height: 70px;
+            background: #bae6fd;
+            color: #0369a1;
+            font-size: 1.8rem;
+            line-height: 70px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            font-weight: bold;
+        }
+
+        .info-box {
+            text-align: left;
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 5px solid #0ea5e9;
+        }
+
+        .info-item {
+            margin-bottom: 12px;
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #94a3b8;
+            letter-spacing: 1px;
+            display: block;
+        }
+
+        .info-value {
+            font-size: 1rem;
+            color: #1e293b;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-section" class="card">
+        <h2>Login Access</h2>
+        <p>Gunakan akun Anda untuk masuk</p>
+        
+        <form id="login-form">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="username" placeholder="Username" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Password" required>
+            </div>
+            <button type="submit" class="btn">Masuk Sekarang</button>
+            <p id="error-text" class="error"></p>
+        </form>
+    </div>
+
+    <div id="biodata-section" class="card hidden">
+        <div class="profile-icon">DA</div>
+        <h2>Profil Siswa</h2>
+        <p>Informasi Lengkap Biodata Diri</p>
+        
+        <div class="info-box">
+            <div class="info-item">
+                <span class="info-label">Nama Lengkap</span>
+                <span class="info-value">Destina Aulia Putri</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Sekolah</span>
+                <span class="info-value">SMK Persada Husada Indonesia</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Kelas</span>
+                <span class="info-value">12 TJKT 2</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Hobi</span>
+                <span class="info-value">🎧 Mendengarkan Musik</span>
+            </div>
+        </div>
+
+        <button onclick="logout()" class="btn btn-logout">Keluar</button>
+    </div>
+
+    <script>
+        // JAVASCRIPT LOGIC
+        const loginForm = document.getElementById('login-form');
+        const loginSec = document.getElementById('login-section');
+        const bioSec = document.getElementById('biodata-section');
+        const errorText = document.getElementById('error-text');
+
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+
+            // Logika pengecekan login
+            if (user === 'destin' && pass === '123') {
+                loginSec.classList.add('hidden');
+                bioSec.classList.remove('hidden');
+            } else {
+                errorText.textContent = "Username atau Password salah!";
+            }
+        });
+
+        function logout() {
+            loginSec.classList.remove('hidden');
+            bioSec.classList.add('hidden');
+            loginForm.reset();
+            errorText.textContent = "";
+        }
+    </script>
+</body>
+</html>
